@@ -1,40 +1,87 @@
 local function gh(repo) return 'https://github.com/' .. repo end
-
 vim.pack.add({
     { src = gh 'bluz71/vim-moonfly-colors',     name = "moonfly" },
     { src = gh 'tpope/vim-surround.git',        name = "surround" },
     { src = gh 'NMAC427/guess-indent.nvim',     name = "guess-indent" },
-    -- { src = gh 'wellle/targets.vim.git',        name = "targets" },
     { src = gh 'tpope/vim-repeat.git',          name = "vim-repeat" },
+    { src = gh 'mason-org/mason.nvim',          name = "mason" },
+    { src = gh 'neovim/nvim-lspconfig',         name = "lspconfig" },
+    -- { src = gh 'wellle/targets.vim.git',        name = "targets" },
 })
-require('guess-indent').setup {}
-vim.cmd [[colorscheme moonfly]]
+require('mason').setup()
+require('guess-indent').setup({})
+vim.cmd("colorscheme moonfly")
+-- vim.cmd("MasonInstall clangd")
+vim.lsp.enable("clangd")
+vim.lsp.enable("lua_ls")
+vim.lsp.enable("flake8")
+vim.lsp.enable("mypy")
 
+vim.diagnostic.config({
+	virtual_text = { current_line = false },
+	virtual_lines = { current_line = true },
+    signs = true,
+    underline = true,
+})
+
+vim.diagnostic.enable(true)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
-vim.o.relativenumber = true
-vim.o.number = true
-vim.o.undofile = true
-vim.o.splitright = true
-vim.o.splitbelow = false
-vim.o.cursorline = true
-vim.o.scrolloff = 1
+vim.opt.relativenumber = true
+vim.opt.number = true
+vim.opt.undofile = true
+vim.opt.splitright = true
+vim.opt.splitbelow = false
+vim.opt.cursorline = true
+vim.opt.scrolloff = 1
+vim.opt.colorcolumn = "80"
 
-function mapn(key, command, other)
+local function mapn(key, command, other)
     vim.keymap.set('n', key, command, other)
 end
-function mapi(key, command, other)
+local function mapi(key, command, other)
     vim.keymap.set('i', key, command, other)
 end
-function mapv(key, command, other)
+local function mapv(key, command, other)
     vim.keymap.set('v', key, command, other)
 end
 
-function run_last_recorded_macro()
+local function switch_colorcolumn()
+    if vim.tbl_isempty(vim.opt.colorcolumn:get()) then
+        vim.opt.colorcolumn = "80"
+    else
+        vim.opt.colorcolumn = {}
+    end
+end
+
+local function run_last_recorded_macro()
   local reg = vim.fn.reg_recorded()
   return reg == '' and '' or ('@' .. reg)
 end
 
+local no_binds = {
+    '<C-h>',
+    '<C-j>',
+    '<C-k>',
+    '<C-l>',
+    '<C-n>',
+    '<C-p>',
+    '<BS>',
+    '<space>',
+}
+for _, keystroke in pairs(no_binds) do
+    mapn(keystroke, function() print("No bind set yet!") end)
+end
+
+mapn('<leader>t', function()
+    print(vim.inspect({ "nothing set to inspect" }))
+end)
+mapn('gK', function()
+    -- turn on or turn off the diagnostics (error messages)
+    vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+end)
+
+mapn('<leader>l', switch_colorcolumn)
 mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('<Esc>', '<cmd>nohlsearch<CR>')
 mapn('d;', '0D')
@@ -59,6 +106,10 @@ mapi("<M-i>", '<C-o>O')
 
 
 -- mapv('<C-p>', 'pg;g;P')
+-- mapv('<M-h>', '<gv')
+-- mapv('<M-l>', '>gv')
+-- mapv('<M-j>', '<cmd>move \'>+1<CR>')
+-- mapv('<M-k>', '<cmd>move \'<-2<CR>')
 
 vim.o.list = true
 vim.opt.listchars = { tab = '→ ', trail = '·', nbsp = '␣' }
