@@ -8,6 +8,7 @@ vim.pack.add({
     { src = gh 'neovim/nvim-lspconfig',         name = "lspconfig" },
     -- { src = gh 'wellle/targets.vim.git',        name = "targets" },
 })
+
 require('mason').setup()
 require('guess-indent').setup({})
 vim.cmd("colorscheme moonfly")
@@ -16,13 +17,6 @@ vim.lsp.enable("clangd")
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("flake8")
 vim.lsp.enable("mypy")
-
-vim.diagnostic.config({
-	virtual_text = { current_line = false },
-	virtual_lines = { current_line = true },
-    signs = true,
-    underline = true,
-})
 
 vim.diagnostic.enable(true)
 vim.g.mapleader = ' '
@@ -35,6 +29,16 @@ vim.opt.splitbelow = false
 vim.opt.cursorline = true
 vim.opt.scrolloff = 1
 vim.opt.colorcolumn = "80"
+vim.opt.list = true
+vim.opt.listchars = { tab = '→ ', trail = '·', nbsp = '␣' }
+
+vim.diagnostic.config({
+	virtual_text = { current_line = false },
+	virtual_lines = { current_line = true },
+    signs = true,
+    underline = true,
+})
+
 
 local function mapn(key, command, other)
     vim.keymap.set('n', key, command, other)
@@ -60,15 +64,20 @@ local function run_last_recorded_macro()
 end
 
 local no_binds = {
+    '<BS>',
     '<C-h>',
     '<C-j>',
     '<C-k>',
-    '<C-l>',
+    '<C-s>',
+    '<C-;>',
+    '+',
+    '<space>',
+    -- I want these to become like multicursor in Emacs (ctrl-n/p)
     '<C-n>',
     '<C-p>',
-    '<BS>',
-    '<space>',
 }
+local i_no_binds = 'ctrl + qfb;'
+
 for _, keystroke in pairs(no_binds) do
     mapn(keystroke, function() print("No bind set yet!") end)
 end
@@ -77,7 +86,6 @@ mapn('<leader>t', function()
     print(vim.inspect({ "nothing set to inspect" }))
 end)
 mapn('gK', function()
-    -- turn on or turn off the diagnostics (error messages)
     vim.diagnostic.enable(not vim.diagnostic.is_enabled())
 end)
 
@@ -111,11 +119,15 @@ mapi("<M-i>", '<C-o>O')
 -- mapv('<M-j>', '<cmd>move \'>+1<CR>')
 -- mapv('<M-k>', '<cmd>move \'<-2<CR>')
 
-vim.o.list = true
-vim.opt.listchars = { tab = '→ ', trail = '·', nbsp = '␣' }
+if vim.hl.hl_op then
+    function_call = "hl_op"
+else
+    function_call = "on_yank"
+    print("No multicursor :(")
+end
 
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
-  callback = function() vim.hl.hl_op() end,
+  callback = function() vim.hl[function_call]() end,
 })
