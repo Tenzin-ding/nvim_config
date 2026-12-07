@@ -15,10 +15,17 @@ vim.cmd("colorscheme moonfly")
 -- vim.cmd("MasonInstall clangd")
 vim.lsp.enable("clangd")
 vim.lsp.enable("lua_ls")
-vim.lsp.enable("flake8")
-vim.lsp.enable("mypy")
+-- vim.lsp.enable("flake8")
+-- vim.lsp.enable("mypy")
 
-vim.diagnostic.enable(true)
+vim.diagnostic.config({
+	virtual_text = { current_line = false },
+	virtual_lines = { current_line = true },
+    signs = true,
+    underline = true,
+})
+
+vim.diagnostic.enable(false)
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 vim.opt.relativenumber = true
@@ -28,17 +35,10 @@ vim.opt.splitright = true
 vim.opt.splitbelow = false
 vim.opt.cursorline = true
 vim.opt.scrolloff = 1
+vim.opt.tabstop = 8
 vim.opt.colorcolumn = "80"
 vim.opt.list = true
 vim.opt.listchars = { tab = '→ ', trail = '·', nbsp = '␣' }
-
-vim.diagnostic.config({
-	virtual_text = { current_line = false },
-	virtual_lines = { current_line = true },
-    signs = true,
-    underline = true,
-})
-
 
 local function mapn(key, command, other)
     vim.keymap.set('n', key, command, other)
@@ -76,14 +76,12 @@ local no_binds = {
     '<C-n>',
     '<C-p>',
 }
-local i_no_binds = 'ctrl + qfb;'
+local i_no_binds = 'ctrl + qfb'
 
-for _, keystroke in pairs(no_binds) do
-    mapn(keystroke, function() print("No bind set yet!") end)
-end
+mapn(no_binds, function() print("No bind set yet!") end)
 
 mapn('<leader>t', function()
-    print(vim.inspect({ "nothing set to inspect" }))
+    print(vim.inspect(no_binds))
 end)
 mapn('gK', function()
     vim.diagnostic.enable(not vim.diagnostic.is_enabled())
@@ -116,8 +114,10 @@ mapi("<M-i>", '<C-o>O')
 -- mapv('<C-p>', 'pg;g;P')
 -- mapv('<M-h>', '<gv')
 -- mapv('<M-l>', '>gv')
--- mapv('<M-j>', '<cmd>move \'>+1<CR>')
--- mapv('<M-k>', '<cmd>move \'<-2<CR>')
+-- mapv('<C-j>', '<cmd>move \'>+1<CR>')
+-- mapv('<C-k>', '<cmd>move \'<-2<CR>')
+-- mapv('<C-j>', ':m ’>+1<CR>gv=gv')
+-- mapv('<C-k>', ':m ’>-2<CR>gv=gv')
 
 if vim.hl.hl_op then
     function_call = "hl_op"
