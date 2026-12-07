@@ -17,12 +17,16 @@ vim.lsp.enable("clangd")
 vim.lsp.enable("lua_ls")
 -- vim.lsp.enable("flake8")
 -- vim.lsp.enable("mypy")
-
 vim.diagnostic.config({
 	virtual_text = { current_line = false },
 	virtual_lines = { current_line = true },
     signs = true,
     underline = true,
+})
+vim.filetype.add({
+  filename = {
+    ["commit_message"] = "gitcommit",
+  },
 })
 
 vim.diagnostic.enable(false)
