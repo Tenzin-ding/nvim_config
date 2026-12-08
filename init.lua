@@ -25,6 +25,7 @@ vim.diagnostic.config({
 })
 vim.filetype.add({
   filename = {
+    ["DRAFT_MSG"] = "gitcommit",
     ["commit_message"] = "gitcommit",
   },
 })
@@ -67,6 +68,12 @@ local function run_last_recorded_macro()
   return reg == '' and '' or ('@' .. reg)
 end
 
+-- local function git_commit()
+--     vim.cmd("w")
+--     vim.cmd("!git commit -F " .. vim.api.nvim_buf_get_name(0))
+--     vim.cmd("q")
+-- end
+
 local no_binds = {
     '<BS>',
     '<C-h>',
@@ -96,6 +103,7 @@ mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('<Esc>', '<cmd>nohlsearch<CR>')
 mapn('d;', '0D')
 mapn('y;', '0Y')
+-- mapn('ZC', git_commit)
 
 mapi('<C-h>', '<Left>')
 mapi('<C-l>', '<Right>')
@@ -123,6 +131,7 @@ mapi("<M-i>", '<C-o>O')
 -- mapv('<C-j>', ':m ’>+1<CR>gv=gv')
 -- mapv('<C-k>', ':m ’>-2<CR>gv=gv')
 
+local function_call
 if vim.hl.hl_op then
     function_call = "hl_op"
 else
