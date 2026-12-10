@@ -18,16 +18,16 @@ vim.lsp.enable("lua_ls")
 -- vim.lsp.enable("flake8")
 -- vim.lsp.enable("mypy")
 vim.diagnostic.config({
-	virtual_text = { current_line = false },
-	virtual_lines = { current_line = true },
+    virtual_text = { current_line = false },
+    virtual_lines = { current_line = true },
     signs = true,
     underline = true,
 })
 vim.filetype.add({
-  filename = {
-    ["DRAFT_MSG"] = "gitcommit",
-    ["commit_message"] = "gitcommit",
-  },
+    filename = {
+        ["DRAFT_MSG"] = "gitcommit",
+        ["commit_message"] = "gitcommit",
+    },
 })
 
 vim.diagnostic.enable(false)
@@ -64,11 +64,11 @@ local function switch_colorcolumn()
 end
 
 local function run_last_recorded_macro()
-  local reg = vim.fn.reg_recorded()
-  return reg == '' and '' or ('@' .. reg)
+    local reg = vim.fn.reg_recorded()
+    return reg == '' and '' or ('@' .. reg)
 end
 
--- local function git_commit()
+-- local functin git_commit()
 --     vim.cmd("w")
 --     vim.cmd("!git commit -F " .. vim.api.nvim_buf_get_name(0))
 --     vim.cmd("q")
@@ -87,12 +87,15 @@ local no_binds = {
     '<C-n>',
     '<C-p>',
 }
-local i_no_binds = 'ctrl + qfb'
+local insert_no_binds = 'ctrl + qfbhjl'
 
 mapn(no_binds, function() print("No bind set yet!") end)
 
-mapn('<leader>t', function()
+mapn('<leader>bn', function()
     print(vim.inspect(no_binds))
+end)
+mapn('<leader>bi', function()
+    print(insert_no_binds)
 end)
 mapn('gK', function()
     vim.diagnostic.enable(not vim.diagnostic.is_enabled())
@@ -103,27 +106,28 @@ mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('<C-u>', '<C-u>zz')
 mapn('<C-d>', '<C-d>zz')
 mapn('r<M-CR>', 'r<CR>kddp')
--- mapn('d;', '0D')
--- mapn('y;', '0Y')
+mapn('<M-j>', 'ddpkJ')
 -- mapn('ZC', git_commit)
 
-mapi('<C-h>', '<Left>')
-mapi('<C-l>', '<Right>')
-mapi('<C-j>', '<Down>')
-mapi('<C-k>', '<Up>')
 mapi('<C-y>', '<C-a>')
 mapi('<C-a>', '<C-o>I')
 mapi('<C-e>', '<C-o>A')
 
--- Not sure about these
-mapi('<M-b>', '<C-Left>')
+-- hjkl mappings
+mapi('<M-h>', '<Left>')
+mapi('<M-l>', '<Right>')
+mapi('<M-j>', '<Down>')
+mapi('<M-k>', '<Up>')
+-- all wbe mappings
+mapi('<M-b>', '<C-o>b')
 mapi('<M-B>', '<C-o>B')
-mapi('<M-w>', '<C-Right>')
+mapi('<M-w>', '<C-o>w')
 mapi('<M-W>', '<C-o>W')
+mapi('<M-e>', '<ESC>ea')
+mapi('<M-E>', '<ESC>Ea')
 
 -- I would rather want these set to ctrl-i and ctrl-m, but the terminal doesn't allow that sadly.
 mapi("<M-i>", '<C-o>O')
-
 
 -- mapv('<C-p>', 'pg;g;P')
 -- mapv('<M-h>', '<gv')
@@ -132,6 +136,10 @@ mapi("<M-i>", '<C-o>O')
 -- mapv('<C-k>', '<cmd>move \'<-2<CR>')
 -- mapv('<C-j>', ':m ’>+1<CR>gv=gv')
 -- mapv('<C-k>', ':m ’>-2<CR>gv=gv')
+
+-- so ctrl-a and ctrl-e stay consistant with insert mode and bash
+vim.keymap.set('c', '<C-a>', '<C-b>')
+vim.keymap.set('c', '<C-b>', '<C-a>')
 
 local function_call
 if vim.hl.hl_op then
@@ -142,7 +150,7 @@ else
 end
 
 vim.api.nvim_create_autocmd('TextYankPost', {
-  desc = 'Highlight when yanking (copying) text',
-  group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
-  callback = function() vim.hl[function_call]() end,
+    desc = 'Highlight when yanking (copying) text',
+    group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
+    callback = function() vim.hl[function_call]() end,
 })
