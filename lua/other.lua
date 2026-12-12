@@ -1,3 +1,4 @@
+-- VERSION_CHECK
 local function_call
 if vim.hl.hl_op then
     function_call = "hl_op"
