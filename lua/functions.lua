@@ -7,6 +7,9 @@ end
 function mapv(key, command, other)
     vim.keymap.set('v', key, command, other)
 end
+function mapc(key, command, other)
+    vim.keymap.set('c', key, command, other)
+end
 
 function switch_colorcolumn()
     if vim.tbl_isempty(vim.opt.colorcolumn:get()) then
