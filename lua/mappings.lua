@@ -2,7 +2,7 @@ require("functions")
 
 mapn('gK', function()
     vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end)
-mapn('<BS>', '<cmd>Explore<CR>')
+mapn('-', '<Plug>(nvim-dir-up)')
 mapn('<leader>l', switch_colorcolumn)
 mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('<C-u>', '<C-u>zz')
@@ -29,7 +29,6 @@ mapi('<M-e>', '<ESC>ea')
 mapi('<M-E>', '<ESC>Ea')
 -- other mappings
 mapi("<M-i>", '<C-o>O')
-mapi("<M-BS>", '<BS>')
 
 -- mapv('<C-p>', 'pg;g;P')
 -- mapv('<M-h>', '<gv')
@@ -48,8 +47,8 @@ local no_binds = {
     '<C-j>',
     '<C-k>',
     '<C-s>',
-    '<C-;>',
     '+',
+    '<BS>',
     '<space>',
     -- I want these to become like multicursor in Emacs (ctrl-n/p)
     '<C-n>',
