@@ -5,12 +5,16 @@ mapn('gK', function()
 mapn('-', '<Plug>(nvim-dir-up)')
 mapn('<leader>l', switch_colorcolumn)
 mapn('<C-q>', run_last_recorded_macro, { expr = true })
-mapn('<C-u>', '<C-u>zz')
-mapn('<C-d>', '<C-d>zz')
 mapn('r<M-CR>', 'r<CR>kddp')
 mapn('<M-j>', 'ddpkJ')
+mapn('<M-p>', 'mmyyp`mj')
+mapn('<M-P>', 'mmyyP`mk')
 -- mapn('ZC', git_commit)
 
+-- random mappings
+mapi('<M-p>', '<ESC>mmyyp`mja')
+mapi('<M-P>', '<ESC>mmyyP`mka')
+mapi("<M-i>", '<C-o>O')
 -- consistant ctrl-a and ctrl-e
 mapi('<C-y>', '<C-a>')
 mapi('<C-a>', '<C-o>I')
@@ -27,8 +31,6 @@ mapi('<M-w>', '<C-o>w')
 mapi('<M-W>', '<C-o>W')
 mapi('<M-e>', '<ESC>ea')
 mapi('<M-E>', '<ESC>Ea')
--- other mappings
-mapi("<M-i>", '<C-o>O')
 
 -- mapv('<C-p>', 'pg;g;P')
 -- mapv('<M-h>', '<gv')
@@ -38,9 +40,10 @@ mapi("<M-i>", '<C-o>O')
 -- mapv('<C-j>', ':m ’>+1<CR>gv=gv')
 -- mapv('<C-k>', ':m ’>-2<CR>gv=gv')
 
--- consistant ctrl-a and ctrl-e
+-- making it more consistant with the terminal
 mapc('<C-a>', '<C-b>')
 mapc('<C-b>', '<C-a>')
+mapc('<M-p>', '<Up>')
 
 local no_binds = {
     '<C-h>',
