@@ -37,13 +37,14 @@ mapi('<M-E>', '<ESC>Ea')
 -- mapv('<M-l>', '>gv')
 -- mapv('<C-j>', '<cmd>move \'>+1<CR>')
 -- mapv('<C-k>', '<cmd>move \'<-2<CR>')
--- mapv('<C-j>', ':m ’>+1<CR>gv=gv')
--- mapv('<C-k>', ':m ’>-2<CR>gv=gv')
+-- mapv('<C-j>', '<cmd>move ’>+1<CR>gv=gv')
+-- mapv('<C-k>', '<cmd>move ’>-2<CR>gv=gv')
 
 -- making it more consistant with the terminal
 mapc('<C-a>', '<C-b>')
 mapc('<C-b>', '<C-a>')
 mapc('<M-p>', '<Up>')
+mapc('<M-n>', '<Down>')
 
 local no_binds = {
     '<C-h>',
