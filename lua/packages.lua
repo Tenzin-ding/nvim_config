@@ -12,7 +12,6 @@ vim.pack.add({
 require('mason').setup()
 require('guess-indent').setup({})
 vim.cmd("colorscheme moonfly")
--- vim.cmd("MasonInstall clangd")
 vim.lsp.enable("clangd")
 vim.lsp.enable("lua_ls")
 -- vim.lsp.enable("flake8")
