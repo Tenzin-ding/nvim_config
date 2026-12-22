@@ -6,7 +6,6 @@ mapn('-', '<Plug>(nvim-dir-up)')
 mapn('<leader>l', switch_colorcolumn)
 mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('r<M-CR>', 'r<CR>kddp')
-mapn('<M-j>', 'ddpkJ')
 mapn('<M-p>', 'mmyyp`mj')
 mapn('<M-P>', 'mmyyP`mk')
 -- mapn('ZC', git_commit)
@@ -27,8 +26,8 @@ mapi('<M-k>', '<Up>')
 -- all word mappings
 mapi('<M-b>', '<C-o>b')
 mapi('<M-B>', '<C-o>B')
-mapi('<M-w>', '<C-o>w')
-mapi('<M-W>', '<C-o>W')
+mapi('<M-f>', '<C-o>w')
+mapi('<M-F>', '<C-o>W')
 mapi('<M-e>', '<ESC>ea')
 mapi('<M-E>', '<ESC>Ea')
 
@@ -39,18 +38,26 @@ mapi('<M-E>', '<ESC>Ea')
 -- mapv('<C-k>', '<cmd>move \'<-2<CR>')
 -- mapv('<C-j>', '<cmd>move ’>+1<CR>gv=gv')
 -- mapv('<C-k>', '<cmd>move ’>-2<CR>gv=gv')
+map({'n', 'v'}, '<M-h>', '<<')
+map({'n', 'v'}, '<M-j>', '<cmd>m +1<CR>')
+map({'n', 'v'}, '<M-k>', '<cmd>m -2<CR>')
+map({'n', 'v'}, '<M-l>', '>>')
 
 -- making it more consistant with the terminal
 mapc('<C-a>', '<C-b>')
 mapc('<C-b>', '<C-a>')
 mapc('<M-p>', '<Up>')
 mapc('<M-n>', '<Down>')
+mapc('<M-b>', '<C-Left>')
+mapc('<M-f>', '<C-Right>')
 
 local no_binds = {
     '<C-h>',
     '<C-j>',
     '<C-k>',
     '<C-s>',
+    '<C-\'>',
+    '<C-/>',
     '+',
     '<BS>',
     '<space>',
