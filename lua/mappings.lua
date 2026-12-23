@@ -6,13 +6,13 @@ mapn('-', '<Plug>(nvim-dir-up)')
 mapn('<leader>l', switch_colorcolumn)
 mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('r<M-CR>', 'r<CR>kddp')
-mapn('<M-p>', 'mmyyp`mj')
-mapn('<M-P>', 'mmyyP`mk')
+mapn('<C-\'>', 'mmyyp`mj')
+mapn('<C-S-\'>', 'mmyyP`mk')
 -- mapn('ZC', git_commit)
 
 -- random mappings
-mapi('<M-p>', '<ESC>mmyyp`mja')
-mapi('<M-P>', '<ESC>mmyyP`mka')
+mapi('<C-\'>', '<ESC>mmyyp`mja')
+mapi('<C-S-\'>', '<ESC>mmyyP`mka')
 mapi("<M-i>", '<C-o>O')
 -- consistant ctrl-a and ctrl-e
 mapi('<C-y>', '<C-a>')
@@ -56,7 +56,6 @@ local no_binds = {
     '<C-j>',
     '<C-k>',
     '<C-s>',
-    '<C-\'>',
     '<C-/>',
     '+',
     '<BS>',
