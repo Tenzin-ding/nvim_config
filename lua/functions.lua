@@ -32,8 +32,8 @@ function cut_till_end_of_line()
   vim.fn.setcmdline(vim.fn.getcmdline():sub(1, pos - 1), pos)
 end
 
--- functin git_commit()
---     vim.cmd("w")
---     vim.cmd("!git commit -F " .. vim.api.nvim_buf_get_name(0))
---     vim.cmd("q")
--- end
+function git_commit()
+    vim.cmd("w")
+    vim.cmd("!git commit -F " .. vim.api.nvim_buf_get_name(0))
+    vim.cmd("q")
+end

@@ -11,8 +11,7 @@ mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('r<M-CR>', 'r<CR>kddp')
 mapn('<M-\'>', 'mmyyp`mj')
 mapn('<M-S-\'>', 'mmyyP`mk')
--- mapn('ZC', git_commit)
-
+mapn('ZC', git_commit)
 
 -- random mappings
 mapi('<M-\'>', '<ESC>mmyyp`mja')
