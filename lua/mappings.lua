@@ -4,15 +4,16 @@ mapn('gK', function()
     vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end)
 mapn('-', '<Plug>(nvim-dir-up)')
 mapn('<leader>l', switch_colorcolumn)
+mapn('<leader>s', function() print(vim.fn.mode()) end)
 mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('r<M-CR>', 'r<CR>kddp')
-mapn('<C-\'>', 'mmyyp`mj')
-mapn('<C-S-\'>', 'mmyyP`mk')
+mapn('<M-\'>', 'mmyyp`mj')
+mapn('<M-S-\'>', 'mmyyP`mk')
 -- mapn('ZC', git_commit)
 
 -- random mappings
-mapi('<C-\'>', '<ESC>mmyyp`mja')
-mapi('<C-S-\'>', '<ESC>mmyyP`mka')
+mapi('<M-\'>', '<ESC>mmyyp`mja')
+mapi('<M-S-\'>', '<ESC>mmyyP`mka')
 mapi("<M-i>", '<C-o>O')
 -- consistant ctrl-a and ctrl-e
 mapi('<C-y>', '<C-a>')
@@ -32,16 +33,16 @@ mapi('<M-e>', '<ESC>ea')
 mapi('<M-E>', '<ESC>Ea')
 
 -- mapv('<C-p>', 'pg;g;P')
--- mapv('<M-h>', '<gv')
--- mapv('<M-l>', '>gv')
--- mapv('<C-j>', '<cmd>move \'>+1<CR>')
--- mapv('<C-k>', '<cmd>move \'<-2<CR>')
--- mapv('<C-j>', '<cmd>move ’>+1<CR>gv=gv')
--- mapv('<C-k>', '<cmd>move ’>-2<CR>gv=gv')
-map({'n', 'v'}, '<M-h>', '<<')
-map({'n', 'v'}, '<M-j>', '<cmd>m +1<CR>')
-map({'n', 'v'}, '<M-k>', '<cmd>m -2<CR>')
-map({'n', 'v'}, '<M-l>', '>>')
+
+mapn('<M-h>', '<<')
+mapn('<M-j>', '<cmd>m +1<CR>')
+mapn('<M-k>', '<cmd>m -2<CR>')
+mapn('<M-l>', '>>')
+
+mapv('<M-h>', '<gv')
+mapv('<M-j>', ":m '>+1<CR>gv", { silent = true })
+mapv('<M-k>', ":m '<-2<CR>gv", { silent = true })
+mapv('<M-l>', '>gv')
 
 -- making it more consistant with the terminal
 mapc('<C-a>', '<C-b>')
@@ -52,17 +53,13 @@ mapc('<M-b>', '<C-Left>')
 mapc('<M-f>', '<C-Right>')
 
 local no_binds = {
-    '<C-h>',
-    '<C-j>',
-    '<C-k>',
-    '<C-s>',
     '<C-/>',
     '+',
     '<BS>',
     '<space>',
     -- I want these to become like multicursor in Emacs (ctrl-n/p)
-    '<C-n>',
-    '<C-p>',
+    '<M-n>',
+    '<M-p>',
 }
 local insert_no_binds = 'ctrl + qfbhjl'
 
