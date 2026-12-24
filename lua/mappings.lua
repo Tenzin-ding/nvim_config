@@ -4,21 +4,26 @@ mapn('gK', function()
     vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end)
 mapn('-', '<Plug>(nvim-dir-up)')
 mapn('<leader>l', switch_colorcolumn)
-mapn('<leader>s', function() print(vim.fn.mode()) end)
+mapn('<leader>y', '<cmd>let @+ = @"<CR>');
+-- map({'n', 'i', 'v', 'c', 't', 'o', }, '<M-s>', function()
+--     print(vim.fn.mode()) end)
 mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('r<M-CR>', 'r<CR>kddp')
 mapn('<M-\'>', 'mmyyp`mj')
 mapn('<M-S-\'>', 'mmyyP`mk')
 -- mapn('ZC', git_commit)
 
+
 -- random mappings
 mapi('<M-\'>', '<ESC>mmyyp`mja')
 mapi('<M-S-\'>', '<ESC>mmyyP`mka')
 mapi("<M-i>", '<C-o>O')
--- consistant ctrl-a and ctrl-e
+-- consistancy with terminal
 mapi('<C-y>', '<C-a>')
 mapi('<C-a>', '<C-o>I')
 mapi('<C-e>', '<C-o>A')
+mapi('<C-j>', '<C-k>')
+mapi('<C-k>', '<C-o>D')
 -- hjkl mappings
 mapi('<M-h>', '<Left>')
 mapi('<M-l>', '<Right>')
@@ -34,19 +39,21 @@ mapi('<M-E>', '<ESC>Ea')
 
 -- mapv('<C-p>', 'pg;g;P')
 
+-- moving stuff around with <M-hjkl>
 mapn('<M-h>', '<<')
 mapn('<M-j>', '<cmd>m +1<CR>')
 mapn('<M-k>', '<cmd>m -2<CR>')
 mapn('<M-l>', '>>')
-
 mapv('<M-h>', '<gv')
 mapv('<M-j>', ":m '>+1<CR>gv", { silent = true })
 mapv('<M-k>', ":m '<-2<CR>gv", { silent = true })
 mapv('<M-l>', '>gv')
 
--- making it more consistant with the terminal
+-- making the commandline more consistant with the terminal
 mapc('<C-a>', '<C-b>')
 mapc('<C-b>', '<C-a>')
+mapc('<C-j>', '<C-k>')
+mapc('<C-k>', cut_till_end_of_line)
 mapc('<M-p>', '<Up>')
 mapc('<M-n>', '<Down>')
 mapc('<M-b>', '<C-Left>')

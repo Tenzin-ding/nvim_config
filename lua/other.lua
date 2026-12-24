@@ -1,9 +1,6 @@
 -- VERSION_CHECK
-local function_call
-if vim.hl.hl_op then
-    function_call = "hl_op"
-else
-    function_call = "on_yank"
+local function_call = vim.hl.hl_op and "hl_op" or "on_yank"
+if function_call == "on_yank" then
     print("No multicursor :(")
 end
 
