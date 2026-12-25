@@ -5,6 +5,7 @@ mapn('gK', function()
 mapn('-', '<Plug>(nvim-dir-up)')
 mapn('<leader>l', switch_colorcolumn)
 mapn('<leader>y', '<cmd>let @+ = @"<CR>');
+mapx('<leader>y', '"+y');
 -- map({'n', 'i', 'v', 'c', 't', 'o', }, '<M-s>', function()
 --     print(vim.fn.mode()) end)
 mapn('<C-q>', run_last_recorded_macro, { expr = true })
@@ -48,7 +49,7 @@ mapv('<M-j>', ":m '>+1<CR>gv", { silent = true })
 mapv('<M-k>', ":m '<-2<CR>gv", { silent = true })
 mapv('<M-l>', '>gv')
 
--- making the commandline more consistant with the terminal
+-- making the command line more consistant with the terminal
 mapc('<C-a>', '<C-b>')
 mapc('<C-b>', '<C-a>')
 mapc('<C-j>', '<C-k>')
@@ -63,13 +64,13 @@ local no_binds = {
     '+',
     '<BS>',
     '<space>',
-    -- I want these to become like multicursor in Emacs (ctrl-n/p)
+    -- I want these to become like multicursor in Emacs
     '<M-n>',
     '<M-p>',
 }
 local insert_no_binds = 'ctrl + qfbhjl'
 
--- makeshift way to check whether its the nightly version VERSION_CHECK
+-- makeshift way to check whether its 0.13+ VERSION_CHECK
 if vim.hl_op then
     mapn(no_binds, function() print("No bind set yet!") end)
 else

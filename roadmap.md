@@ -1,13 +1,18 @@
 ## Things I want in my neovim-config
 
-- [ ] ALT-N and ALT-P multicursor stuff, the kind Tsoding has.
+- [ ] Show multicursors before search highlight.
 - [ ] LSP control (jump to defenition, visually select in function, etc)
-- [ ] Directory listing editing (renaming, deleting, moving, making files and directories) maybe even with ls -l output and editing permissions.
-- [ ] Jump to file places when doing grep or compiler error.
-- [ ] Swap places with last yanked item
+- [ ] Swap places with last yanked item (visual mode only)
 - [ ] ALT-HJKL to work on visual and visual-block.
 - [ ] Shotcut to jump up or down to the last continues character. See [example](#e1)
 - [ ] Markdown interpreter.
+- [ ] Standard keybinds/flow to write a commit message (show diff while writing or easy switch, editing and committing)
+
+### Inspired by Tsoding
+
+- [ ] ALT-N and ALT-P multicursor stuff.
+- [ ] Jump to file places when doing grep or compiler error.
+- [ ] Directory listing editing (renaming, deleting, moving, making files and directories) maybe even with ls -l output and editing permissions.
 
 ### Maybe, not sure
 
