@@ -1,22 +1,25 @@
 require("functions")
 
+-- random mappings
 mapn('gK', function()
     vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end)
 mapn('-', '<Plug>(nvim-dir-up)')
 mapn('<leader>l', switch_colorcolumn)
-mapn('<leader>y', '<cmd>let @+ = @"<CR>');
-mapx('<leader>y', '"+y');
--- map({'n', 'i', 'v', 'c', 't', 'o', }, '<M-s>', function()
---     print(vim.fn.mode()) end)
 mapn('<C-q>', run_last_recorded_macro, { expr = true })
 mapn('r<M-CR>', 'r<CR>kddp')
-mapn('<M-\'>', 'mmyyp`mj')
-mapn('<M-S-\'>', 'mmyyP`mk')
 mapn('ZC', git_commit)
+mapn('<M-\'>', 'mmyyp`mj')
+mapn('<M-S-\'>', 'mmyyp`m')
+-- <leader>y pastes into the clipboard
+mapn('<leader>+', '<cmd>let @+ = @"<CR>')
+map({'n', 'x'}, '<leader>y', '"+y')
+-- To show stuff idk
+-- map({'n', 'i', 'v', 'c', 't', 'o'}, '<M-s>', function()
+--     print(vim.fn.mode()) end)
 
 -- random mappings
 mapi('<M-\'>', '<ESC>mmyyp`mja')
-mapi('<M-S-\'>', '<ESC>mmyyP`mka')
+mapi('<M-S-\'>', '<ESC>mmyyp`ma')
 mapi("<M-i>", '<C-o>O')
 -- consistancy with terminal
 mapi('<C-y>', '<C-a>')

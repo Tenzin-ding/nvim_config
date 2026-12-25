@@ -10,9 +10,6 @@ end
 function mapv(key, command, other)
     map('v', key, command, other)
 end
-function mapx(key, command, other)
-    map('x', key, command, other)
-end
 function mapc(key, command, other)
     map('c', key, command, other)
 end
