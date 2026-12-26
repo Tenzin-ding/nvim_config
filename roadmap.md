@@ -7,6 +7,7 @@
 - [ ] Shotcut to jump up or down to the last continues character. See [example](#e1)
 - [ ] Markdown interpreter.
 - [ ] Standard keybinds/flow to write a commit message (show diff while writing or easy switch, editing and committing)
+- [ ] Make ALT-D work like the terminal in both commandline and insert mode
 
 ### Inspired by Tsoding
 

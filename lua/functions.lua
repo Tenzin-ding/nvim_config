@@ -1,6 +1,4 @@
-function map(binds, key, command, other)
-    vim.keymap.set(binds, key, command, other)
-end
+map = vim.keymap.set
 function mapn(key, command, other)
     map('n', key, command, other)
 end
