@@ -1,14 +1,14 @@
 map = vim.keymap.set
-function mapn(key, command, other)
+function nmap(key, command, other)
     map('n', key, command, other)
 end
-function mapi(key, command, other)
+function imap(key, command, other)
     map('i', key, command, other)
 end
-function mapv(key, command, other)
+function vmap(key, command, other)
     map('v', key, command, other)
 end
-function mapc(key, command, other)
+function cmap(key, command, other)
     map('c', key, command, other)
 end
 
