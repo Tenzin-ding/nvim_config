@@ -9,12 +9,9 @@ nmap('<C-q>', run_last_recorded_macro, { expr = true })
 nmap('r<M-CR>', 'r<CR>kddp')
 nmap('ZC', git_commit)
 imap("<M-i>", '<C-o>O')
--- <leader>y pastes into the clipboard
+
 map({'n', 'x'}, '<leader>y', '"+y')
 nmap('<leader>+', '<cmd>let @+ = @"<CR>')
--- To show stuff idk
-map({'n', 'i', 'v', 'c', 't', 'o'}, '<M-s>', function()
-    vim.cmd('let @s = "' .. vim.fn.mode() .. '"') end)
 
 -- motion commands for insert mode
 imap('<M-h>', '<Left>')
@@ -70,14 +67,16 @@ vmap('<M-S-\'>', 'y\'>pgv')
 imap('<M-\'>', '<ESC>mmyyp`mja')
 imap('<M-S-\'>', '<ESC>mmyyp`ma')
 
+-- Instant multicursor
+nmap('<M-n>', place_cursor_next, { expr = true })
+-- nmap('<M-p>', place_cursor_prev, { expr = true })
+-- vmap('<M-n>', '*NQn')
+vmap('<M-n>', 'gv*')
+
 local no_binds = {
     '<C-/>',
     '+',
     '<BS>',
-    '<space>',
-    -- I want these to become like multicursor in Emacs
-    '<M-n>',
-    '<M-p>',
 }
 local insert_no_binds = 'ctrl + qfbhjl'
 

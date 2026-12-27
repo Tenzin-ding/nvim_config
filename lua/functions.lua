@@ -38,3 +38,18 @@ function git_commit()
     vim.cmd("!git commit -F " .. vim.api.nvim_buf_get_name(0))
     vim.cmd("q")
 end
+
+-- instant multicursor stuff
+function on_search_patttern()
+    if not vim.v.hlsearch == 1 and vim.o.hlsearch then
+        return false
+    end
+    return vim.fn.searchcount({ maxcount = 0 }).exact_match == 1
+end
+function place_cursor_next()
+    if on_search_patttern() then
+        return "Qn"
+    else
+        return "*NQn"
+    end
+end
