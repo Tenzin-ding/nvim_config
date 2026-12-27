@@ -19,17 +19,20 @@ function switch_colorcolumn()
         vim.opt.colorcolumn = {}
     end
 end
-
 function run_last_recorded_macro()
     local reg = vim.fn.reg_recorded()
     return reg == '' and '' or ('@' .. reg)
 end
-
 function cut_till_end_of_line()
   local pos = vim.fn.getcmdpos()
   vim.fn.setcmdline(vim.fn.getcmdline():sub(1, pos - 1), pos)
 end
-
+function cut_till_end_of_word()
+  local line, pos = vim.fn.getcmdline(), vim.fn.getcmdpos()
+  local rest = line:sub(pos)
+  local n = vim.fn.matchend(rest, [[^\s*\(\k\+\|\%(\k\@!\S\)\+\)]])
+  vim.fn.setcmdline(line:sub(1, pos - 1) .. rest:sub(n + 1), pos)
+end
 function git_commit()
     vim.cmd("w")
     vim.cmd("!git commit -F " .. vim.api.nvim_buf_get_name(0))
