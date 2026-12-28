@@ -5,6 +5,7 @@ vim.pack.add({
     { src = gh 'NMAC427/guess-indent.nvim',     name = "guess-indent" },
     { src = gh 'tpope/vim-repeat.git',          name = "vim-repeat" },
     { src = gh 'neovim/nvim-lspconfig',         name = "lspconfig" },
+    { src = gh 'vim-scripts/transpose-words',   name = "transpose" },
     -- { src = gh 'wellle/targets.vim.git',        name = "targets" },
 })
 
