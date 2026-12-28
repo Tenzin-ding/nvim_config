@@ -1,24 +1,24 @@
 ## Things I want in my neovim-config
 
-- [ ] Show multicursors before search highlight.
-- [ ] LSP control (jump to defenition, visually select in function, etc)
-- [ ] Swap places with last yanked item (visual mode only)
-- [ ] ALT-HJKL to work on visual and visual-block. (use vim.fn.mode())
-- [ ] Shotcut to jump up or down to the last continues character. See [example](#e1)
-- [ ] Markdown interpreter (plugin).
-- [ ] Standard flow of write a commit message (show diff while writing or easy switch, editing and committing)
-- [ ] Make the copy-paste (<M-'>) work correctly for multicursor.
+- Show multicursors before search highlight.
+- LSP control (jump to defenition, visually select in function, etc)
+- Swap places with last yanked item (visual mode only)
+- ALT-HJKL to work on visual and visual-block. (use vim.fn.mode())
+- Shotcut to jump up or down to the last continues character. See [example](#e1)
+- Markdown interpreter (plugin).
+- Standard flow of write a commit message (show diff while writing or easy switch, editing and committing)
+- Make the copy-paste (<M-'>) work correctly for multicursor.
 
 ### Inspired by Tsoding
 
-- [ ] ALT-N and ALT-P multicursor stuff.
-- [ ] Jump to file places when doing grep or compiler error.
-- [ ] Directory listing editing (renaming, deleting, moving, making files and directories) maybe even with ls -l output and editing permissions.
+- ALT-N and ALT-P multicursor stuff.
+- Jump to file places when doing grep or compiler error.
+- Directory listing editing (renaming, deleting, moving, making files and directories) maybe even with ls -l output and editing permissions.
 
 ### Maybe, not sure
 
-- [ ] Harpoon/Telescope to fuzzy find and edit files
-- [ ] Remove fork history from git repository
+- Harpoon/Telescope to fuzzy find and edit files
+- Remove fork history from git repository
 
 ## Examples
 
