@@ -18,7 +18,6 @@
 ### Maybe, not sure
 
 - Harpoon/Telescope to fuzzy find and edit files
-- Remove fork history from git repository
 
 ## Examples
 
