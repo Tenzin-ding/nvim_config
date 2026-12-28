@@ -14,6 +14,7 @@
 - ALT-N and ALT-P multicursor stuff.
 - Jump to file places when doing grep or compiler error.
 - Directory listing editing (renaming, deleting, moving, making files and directories) maybe even with ls -l output and editing permissions.
+- Swap 2 words using ALT-T (like terminal has)
 
 ### Maybe, not sure
 
