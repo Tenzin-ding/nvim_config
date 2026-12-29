@@ -38,6 +38,9 @@ function git_commit()
     vim.cmd("!git commit -F " .. vim.api.nvim_buf_get_name(0))
     vim.cmd("q")
 end
+function switch_diagnostics()
+    vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+end
 
 -- instant multicursor stuff
 function on_search_patttern()

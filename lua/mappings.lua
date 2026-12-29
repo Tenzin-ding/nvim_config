@@ -1,15 +1,12 @@
 require("functions")
 
 -- random mappings
-nmap('gK', function()
-    vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end)
-nmap('-', '<Plug>(nvim-dir-up)')
+nmap('gK', switch_diagnostics)
 nmap('<leader>l', switch_colorcolumn)
+nmap('-', '<Plug>(nvim-dir-up)')
 nmap('<C-q>', run_last_recorded_macro, { expr = true })
-nmap('r<M-CR>', 'r<CR>kddp')
 nmap('ZC', git_commit)
 imap("<M-i>", '<C-o>O')
-
 map({'n', 'x'}, '<leader>y', '"+y')
 nmap('<leader>+', '<cmd>let @+ = @"<CR>')
 
@@ -73,25 +70,38 @@ nmap('<M-n>', place_cursor_next, { expr = true })
 -- vmap('<M-n>', '*NQn')
 vmap('<M-n>', 'gv*')
 
-local no_binds = {
-    '<C-/>',
-    '+',
-    '<BS>',
-}
-local insert_no_binds = 'ctrl + qfbhjl'
+--[[
+normal mode:
+    no binds:
+        + or enter  - does the same thing
+        <BS>        - works like h
+        ctrl-j      - works like j
+        ctrl-n      - works like j
+        ctrl-p      - works like k
+    removed binds:
+        '-'     - same as + and enter, but the other way
+        <C-q>   - same as <C-v>
 
--- makeshift way to check whether its 0.13+ VERSION_CHECK
-if vim.hl_op then
-    nmap(no_binds, function() print("No bind set yet!") end)
-else
-    for _, bind in pairs(no_binds) do
-        nmap(bind, function() print("No bind set yet!") end)
-    end
-end
+insert mode (all ctrl):
+    no binds:
+        q - alternative for v
+        h - mapped to backspace
+        f - autocomplete file that comes after x
+    removed binds:
+        e - insert character from below
+        y - insert character from above
+        j - insert newline
+    moved binds:
+        a -> y - insert last inserted text
+        k -> j - insert diagraph
 
-nmap('<leader>bn', function()
-    print(vim.inspect(no_binds))
-end)
-nmap('<leader>bi', function()
-    print(insert_no_binds)
-end)
+command-line mode (all ctrl):
+    no binds:
+        idk yet lol
+    removed binds:
+        j - execute command (still same as enter)
+    moved binds:
+        k -> j - insert diagraph
+        a -> b - insert all possible options
+        b -> a - jump to beginning of line
+]]
