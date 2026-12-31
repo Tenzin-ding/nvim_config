@@ -1,7 +1,7 @@
 ## Things I want in my neovim-config
 
 - Show multicursors before search highlight (bug in neovim).
-- LSP control (jump to defenition, visually select in function, etc)
+- LSP stuff (jump to defenition, visually select in function, etc)
 - Swap places with last yanked item (visual mode only)
 - ALT-HJKL to work on visual and visual-block. (use vim.fn.mode())
 - Shotcut to jump up or down to the last continues character. See [example](#e1)
