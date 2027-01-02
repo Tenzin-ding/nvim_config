@@ -18,6 +18,8 @@
 ### Maybe, not sure
 
 - Harpoon/Telescope to fuzzy find and edit files
+- Maybe a shortcut to swap camelCase with snake_case or smth
+- Add email stuff. Inspired by [this video](https://www.youtube.com/watch?v=argCIyERhyc)
 
 ## Examples
 
